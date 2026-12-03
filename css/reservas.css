@@ -1,5 +1,337 @@
 /* ==========================================================
    Café Molienda | Estilos propios de una sola página
-   Andy | rama pagina-reservas | pages/reservas.html
-   Solo esta persona edita este archivo.
+   Rama pagina-reservas | pages/reservas.html y pages/gracias.html
    ========================================================== */
+
+
+/* ---------- 1. Distribución con CSS Grid ---------- */
+
+/* El formulario ocupa la columna izquierda en sus dos filas; a la derecha van
+   los horarios arriba y la ubicación abajo. minmax(0, 1fr) evita que la tabla
+   ensanche su columna */
+.zona-reserva {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "formulario horarios"
+    "formulario ubicacion";
+  gap: 2rem 2.5rem;
+  align-items: start;
+}
+
+.formulario {
+  grid-area: formulario;
+}
+
+.horarios {
+  grid-area: horarios;
+}
+
+.ubicacion {
+  grid-area: ubicacion;
+}
+
+
+/* ---------- 2. Formulario ---------- */
+
+.formulario fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.5rem 0.5rem;
+  border: 1px solid #E3D6C6;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+}
+
+.formulario legend {
+  padding: 0 0.5rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--espresso);
+}
+
+/* Etiqueta, campo y ayuda apilados en columna */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1.1rem;
+}
+
+.formulario label {
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+/* Mismo estilo para todos los campos de texto, usando selectores por atributo */
+.formulario input[type="text"],
+.formulario input[type="email"],
+.formulario input[type="tel"],
+.formulario input[type="number"],
+.formulario input[type="date"],
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--texto);
+  border: 2px solid #DCCBB8;
+  border-radius: 10px;
+  background-color: var(--crema);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.formulario textarea {
+  resize: vertical;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+  border-color: var(--caramelo);
+  background-color: var(--blanco);
+}
+
+.ayuda {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* Radio y checkbox con su texto al costado */
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.opcion input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--tostado);
+}
+
+.formulario .opcion label {
+  font-weight: 400;
+}
+
+/* El fieldset de la zona va dentro del otro: sin borde ni fondo */
+.formulario .opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.formulario .opciones legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Botones: enviar en caramelo y borrar solo con borde */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.botones button {
+  padding: 0.85rem 1.6rem;
+  font: inherit;
+  font-weight: 700;
+  border: 2px solid var(--espresso);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.botones button[type="submit"] {
+  background-color: var(--caramelo);
+  border-color: var(--caramelo);
+  color: var(--espresso);
+}
+
+.botones button[type="reset"] {
+  background-color: transparent;
+  color: var(--espresso);
+}
+
+.botones button:hover {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--crema);
+}
+
+
+/* ---------- 3. Validación ---------- */
+
+/* :user-invalid y :user-valid se activan recién cuando la persona ya tocó el
+   campo; así los obligatorios no aparecen en rojo apenas carga la página */
+.formulario input:user-invalid,
+.formulario select:user-invalid,
+.formulario textarea:user-invalid {
+  border-color: #B3413A;
+  background-color: #FCF0EE;
+}
+
+.formulario input:user-valid,
+.formulario select:user-valid,
+.formulario textarea:user-valid {
+  border-color: #3E8A5A;
+  background-color: #F0F8F2;
+}
+
+/* La ayuda que va justo después del campo cambia de color y lleva una marca */
+.formulario :user-invalid + .ayuda {
+  color: #B3413A;
+}
+
+.formulario :user-invalid + .ayuda::before {
+  content: "\2717  ";
+}
+
+.formulario :user-valid + .ayuda {
+  color: #3E8A5A;
+}
+
+.formulario :user-valid + .ayuda::before {
+  content: "\2713  ";
+}
+
+.opcion input:user-invalid + label {
+  color: #B3413A;
+}
+
+
+/* ---------- 4. Horarios ---------- */
+
+.ilustracion-reserva {
+  margin-bottom: 1.5rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+/* La tabla puede deslizarse de lado dentro de su caja si no entra */
+.tabla-contenedor {
+  overflow-x: auto;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.tabla-contenedor table {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+}
+
+.tabla-contenedor caption {
+  padding: 1rem 1.25rem 0.75rem;
+  text-align: left;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--espresso);
+}
+
+.tabla-contenedor th,
+.tabla-contenedor td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #EFE4D6;
+}
+
+.tabla-contenedor thead th {
+  background-color: var(--espresso);
+  color: var(--crema);
+}
+
+/* Filas cebra para seguir cada fila con la vista */
+.tabla-contenedor tbody tr:nth-child(even) {
+  background-color: #FAF4EC;
+}
+
+
+/* ---------- 5. Ubicación ---------- */
+
+.ubicacion h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+}
+
+/* El iframe del mapa no se adapta solo: el contenedor guarda la forma 4:3
+   y el mapa ocupa todo su ancho y alto */
+.mapa {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  background-color: #E9DCCB;
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ubicacion p {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 6. Página de confirmación ---------- */
+
+.confirmacion {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.enlace-volver {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background-color: var(--caramelo);
+  color: var(--espresso);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+
+/* ---------- 7. Celular ---------- */
+
+/* 768px o menos: una sola columna en el orden formulario, horarios y ubicación */
+@media (max-width: 768px) {
+  .zona-reserva {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "formulario"
+      "horarios"
+      "ubicacion";
+  }
+}
+
+/* 480px o menos: botones a todo el ancho para tocarlos fácil */
+@media (max-width: 480px) {
+  .formulario fieldset {
+    padding: 1rem 1rem 0.25rem;
+  }
+
+  .botones button {
+    flex: 1 1 100%;
+  }
+}
