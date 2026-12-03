@@ -1,8 +1,7 @@
 /* ==========================================================
    Café Molienda | Estilos propios del inicio (index.html)
-   Rama pagina-inicio
+   Rama pagina-inicio | Rama seccion-proceso: Andrea Fiorela Vásquez Jaramillo
    ========================================================== */
-
 
 /* ---------- 1. Portada ---------- */
 
@@ -153,7 +152,6 @@
   color: var(--texto-suave);
 }
 
-
 /* ---------- 4. Invitación final ---------- */
 
 .invitacion {
@@ -174,7 +172,6 @@
   font-size: 1.15rem;
 }
 
-
 /* ---------- 5. Celular ---------- */
 
 @media (max-width: 768px) {
@@ -190,3 +187,66 @@
     font-size: 1.8rem;
   }
 }
+
+/* ---------- 6. De la finca a tu taza ---------- */
+
+/* La lista ordenada (ol) se muestra como cuatro tarjetas en fila con Flexbox.
+   counter-reset crea un contador llamado "paso" que empieza en 0 */
+.pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+/* Cada paso suma 1 al contador */
+.paso {
+  position: relative;
+  flex: 1 1 200px;
+  padding: 2.5rem 1.5rem 1.5rem;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+  counter-increment: paso;
+}
+
+/* El número del paso sale del contador con ::before y se coloca arriba a la
+   derecha con position: absolute (el paso es relative) */
+.paso::before {
+  content: counter(paso);
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-family: var(--fuente-titulos);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--crema);
+  -webkit-text-stroke: 2px var(--caramelo);
+}
+
+.paso i {
+  font-size: 1.6rem;
+  color: var(--tostado);
+}
+
+.paso h3 {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+.paso p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+/* En el celular los pasos van de dos en dos, y en pantallas muy chicas uno debajo de otro */
+@media (max-width: 480px) {
+  .paso {
+    flex-basis: 100%;
+  }
+}
+
