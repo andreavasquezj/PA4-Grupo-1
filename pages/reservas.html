@@ -54,10 +54,126 @@
       <p>Elige el día y la hora, y te esperamos con el café listo.</p>
     </section>
 
-    <!-- ===== ZONA DE ANDY (rama pagina-reservas): formulario de reserva, horarios y mapa =====
-         Reemplazar esta sección por el contenido de la página -->
-    <section class="seccion">
-      <p>Página en construcción.</p>
+    <!-- Zona de reserva con CSS Grid: formulario a la izquierda; horarios y ubicación a la derecha.
+         En el celular todo pasa a una sola columna (ver reservas.css) -->
+    <section class="seccion zona-reserva">
+
+      <!-- Formulario: action manda los datos a gracias.html y method="get" los pone en la dirección -->
+      <form class="formulario" action="gracias.html" method="get">
+
+        <fieldset>
+          <legend>Tus datos</legend>
+
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="40" autocomplete="name" placeholder="Ej.: Lucía Ramos">
+            <small class="ayuda">Entre 3 y 40 letras.</small>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" required autocomplete="email" placeholder="nombre@correo.com">
+            <small class="ayuda">Te enviamos la confirmación aquí.</small>
+          </div>
+
+          <div class="campo">
+            <label for="celular">Celular</label>
+            <!-- pattern: 9 números que empiezan con 9, como los celulares de Perú -->
+            <input type="tel" id="celular" name="celular" required pattern="9[0-9]{8}" maxlength="9" autocomplete="tel" placeholder="987654321">
+            <small class="ayuda">9 números, empezando con 9.</small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tu reserva</legend>
+
+          <div class="campo">
+            <label for="fecha">Día</label>
+            <input type="date" id="fecha" name="fecha" required min="2026-12-01" max="2027-06-30">
+            <small class="ayuda">Desde diciembre de 2026 hasta junio de 2027.</small>
+          </div>
+
+          <div class="campo">
+            <label for="hora">Hora</label>
+            <select id="hora" name="hora" required>
+              <option value="">Elige una hora</option>
+              <option value="08:00">8:00 a. m.</option>
+              <option value="10:00">10:00 a. m.</option>
+              <option value="12:00">12:00 m.</option>
+              <option value="16:00">4:00 p. m.</option>
+              <option value="18:00">6:00 p. m.</option>
+            </select>
+            <small class="ayuda">Las mesas se reservan por dos horas.</small>
+          </div>
+
+          <div class="campo">
+            <label for="personas">Número de personas</label>
+            <input type="number" id="personas" name="personas" required min="1" max="8" placeholder="Ej.: 2">
+            <small class="ayuda">De 1 a 8 personas.</small>
+          </div>
+
+          <!-- Las dos opciones de zona responden a una sola pregunta, por eso van en su propio fieldset -->
+          <fieldset class="opciones">
+            <legend>Zona</legend>
+            <div class="opcion">
+              <input type="radio" id="interior" name="zona" value="interior" required>
+              <label for="interior">Interior</label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="terraza" name="zona" value="terraza">
+              <label for="terraza">Terraza</label>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="comentarios">¿Celebras algo o necesitas algo especial?</label>
+            <textarea id="comentarios" name="comentarios" rows="3" maxlength="300" placeholder="Ej.: es un cumpleaños, venimos con un coche de bebé"></textarea>
+            <small class="ayuda">Opcional. Máximo 300 caracteres.</small>
+          </div>
+
+          <div class="opcion">
+            <input type="checkbox" id="politica" name="politica" value="si" required>
+            <label for="politica">Acepto que la mesa se libera si llego 15 minutos tarde</label>
+          </div>
+        </fieldset>
+
+        <div class="botones">
+          <button type="submit">Reservar</button>
+          <button type="reset">Borrar todo</button>
+        </div>
+      </form>
+
+      <!-- Horarios de atención en una tabla -->
+      <div class="horarios">
+        <img class="ilustracion-reserva" src="../media/img/reservas-mesa.svg" alt="Ilustración de una mesa redonda con dos tazas de café y un alfajor">
+        <div class="tabla-contenedor">
+          <table>
+            <caption>Horarios de atención</caption>
+            <thead>
+              <tr>
+                <th scope="col">Días</th>
+                <th scope="col">Abrimos</th>
+                <th scope="col">Cerramos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Lunes a viernes</th><td>7:00 a. m.</td><td>9:00 p. m.</td></tr>
+              <tr><th scope="row">Sábados</th><td>8:00 a. m.</td><td>10:00 p. m.</td></tr>
+              <tr><th scope="row">Domingos y feriados</th><td>8:00 a. m.</td><td>8:00 p. m.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ubicación con Google Maps. El title del iframe lo lee un lector de pantalla -->
+      <div class="ubicacion">
+        <h2>Dónde estamos</h2>
+        <div class="mapa">
+          <iframe title="Mapa de Google Maps con la zona del Parque Kennedy, en Miraflores, Lima" src="https://www.google.com/maps?q=Parque+Kennedy,+Miraflores,+Lima&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p>A dos cuadras del Parque Kennedy, en Miraflores (ubicación referencial).</p>
+      </div>
+
     </section>
 
   </main>
