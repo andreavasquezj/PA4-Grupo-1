@@ -1,0 +1,241 @@
+/* ==========================================================
+   Café Molienda | Hoja de estilos COMÚN a todas las páginas
+   Grupo 1 | Diseño y Desarrollo Web | NRC 4597 | PA4
+
+   Aquí solo va lo que comparten las tres páginas: colores,
+   fuentes, cabecera, menú, encabezado de página y pie.
+   Lo propio de cada página va en su archivo:
+     css/inicio.css   → index.html          (rama pagina-inicio)
+     css/carta.css    → pages/carta.html    (rama pagina-carta)
+     css/reservas.css → pages/reservas.html (rama pagina-reservas)
+   Así cada integrante edita su propio archivo y no chocamos al unir las ramas.
+   ========================================================== */
+
+
+/* ---------- 1. Variables ---------- */
+
+/* Los colores salen de una taza de café: el espresso oscuro, el
+   tostado del grano, el caramelo y la crema de la leche. Si cambiamos
+   un color aquí, cambia en todo el sitio */
+:root {
+  --espresso: #2B1D16;
+  --tostado: #6F4E37;
+  --caramelo: #C8893B;
+  --crema: #F7F1E8;
+  --blanco: #FFFFFF;
+  --texto: #3A2C24;
+  --texto-suave: #6B5A4E;
+  --fuente-titulos: "Fraunces", Georgia, serif;
+  --fuente-texto: "Work Sans", Arial, sans-serif;
+  --radio: 16px;
+  --sombra: 0 12px 28px rgba(43, 29, 22, 0.15);
+  --ancho: 1080px;
+  --alto-barra: 68px;
+}
+
+
+/* ---------- 2. Base ---------- */
+
+/* Así el padding no agranda las cajas */
+* {
+  box-sizing: border-box;
+}
+
+/* Desplazamiento suave al usar enlaces #id, dejando libre el alto de la barra */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--alto-barra) + 1rem);
+}
+
+body {
+  margin: 0;
+  background-color: var(--crema);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.15;
+  color: var(--espresso);
+}
+
+/* Ninguna imagen se sale de su contenedor */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--tostado);
+}
+
+/* Borde visible cuando se navega con el teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--caramelo);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3. Enlace "Saltar al contenido" ---------- */
+
+/* Escondido arriba; aparece con el primer Tab para ir directo al contenido */
+.saltar {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background-color: var(--caramelo);
+  color: var(--espresso);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+
+/* ---------- 4. Cabecera y menú (iguales en todas las páginas) ---------- */
+
+/* Barra pegada arriba al hacer scroll. Las reglas son explícitas (márgenes,
+   rellenos, colores) para que Bootstrap no la cambie en la página de la carta */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  min-height: var(--alto-barra);
+  padding: 0.75rem 1.5rem;
+  background-color: var(--espresso);
+}
+
+.logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--crema);
+  text-decoration: none;
+}
+
+.logo i {
+  color: var(--caramelo);
+  margin-right: 0.3rem;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: var(--crema);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu a:hover {
+  color: var(--caramelo);
+}
+
+/* La página actual se marca en caramelo gracias a aria-current="page" */
+.menu a[aria-current="page"] {
+  background-color: var(--caramelo);
+  color: var(--espresso);
+}
+
+
+/* ---------- 5. Encabezado de cada página ---------- */
+
+/* Franja de color con el h1 de la página. Las tres páginas la usan */
+.encabezado-pagina {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(160deg, var(--espresso) 0%, var(--tostado) 100%);
+  color: var(--crema);
+}
+
+.encabezado-pagina h1 {
+  margin: 0 0 0.75rem;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--crema);
+}
+
+.encabezado-pagina p {
+  max-width: 40rem;
+  margin: 0 auto;
+  font-size: 1.15rem;
+}
+
+
+/* ---------- 6. Secciones ---------- */
+
+/* Contenedor centrado para el contenido de cada sección.
+   OJO: no usamos el nombre .container porque es una clase de Bootstrap */
+.seccion {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+
+/* ---------- 7. Pie de página (igual en todas las páginas) ---------- */
+
+.pie {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: var(--espresso);
+  color: #D9CBBE;
+}
+
+.pie p {
+  margin: 0.25rem 0;
+}
+
+
+/* ---------- 8. Diseño responsive ---------- */
+
+/* 768px o menos: la barra se centra y el título de página se achica */
+@media (max-width: 768px) {
+  :root {
+    --alto-barra: 104px;
+  }
+
+  .barra {
+    justify-content: center;
+  }
+
+  .encabezado-pagina h1 {
+    font-size: 2.3rem;
+  }
+}
+
+/* 480px o menos: enlaces del menú más compactos */
+@media (max-width: 480px) {
+  .menu a {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.95rem;
+  }
+}
