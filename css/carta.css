@@ -1,7 +1,6 @@
 /* ==========================================================
    Café Molienda | Estilos propios de una sola página
-   Integrante 3 | rama pagina-carta | pages/carta.html
-   Solo esta persona edita este archivo.
+   Rama pagina-carta | pages/carta.html
    ========================================================== */
 
 /* Recordatorio para esta página:
@@ -9,3 +8,142 @@
      la cabecera, el menú o el pie, se corrige aquí.
    - Ninguna clase propia puede llamarse igual que las de Bootstrap
      (.container, .row, .card, .btn, .table). */
+
+
+/* ---------- 1. Bootstrap con los colores y la fuente del café ---------- */
+
+/* Bootstrap guarda sus colores y fuentes en variables que empiezan con --bs-.
+   Las cambiamos aquí para que sus componentes usen la paleta del sitio */
+:root {
+  --bs-body-font-family: var(--fuente-texto);
+  --bs-body-bg: var(--crema);
+  --bs-body-color: var(--texto);
+  --bs-link-color-rgb: 111, 78, 55;
+  --bs-link-hover-color-rgb: 43, 29, 22;
+}
+
+/* Botón principal: tostado y, al pasar el mouse, espresso */
+.btn-primary {
+  --bs-btn-bg: var(--tostado);
+  --bs-btn-border-color: var(--tostado);
+  --bs-btn-hover-bg: var(--espresso);
+  --bs-btn-hover-border-color: var(--espresso);
+  --bs-btn-active-bg: var(--espresso);
+  --bs-btn-active-border-color: var(--espresso);
+  --bs-btn-disabled-bg: #A8978A;
+  --bs-btn-disabled-border-color: #A8978A;
+  --bs-btn-focus-shadow-rgb: 200, 137, 59;
+}
+
+/* Botón con borde (outline) en tostado */
+.btn-outline-primary {
+  --bs-btn-color: var(--tostado);
+  --bs-btn-border-color: var(--tostado);
+  --bs-btn-hover-color: var(--blanco);
+  --bs-btn-hover-bg: var(--tostado);
+  --bs-btn-hover-border-color: var(--tostado);
+  --bs-btn-active-color: var(--blanco);
+  --bs-btn-active-bg: var(--espresso);
+  --bs-btn-active-border-color: var(--espresso);
+  --bs-btn-disabled-color: #A8978A;
+  --bs-btn-disabled-border-color: #A8978A;
+}
+
+
+/* ---------- 2. Correcciones para que Bootstrap no altere el sitio ---------- */
+
+/* Bootstrap pone sus propios tamaños y grosor a los títulos; volvemos a los nuestros */
+.seccion h2 {
+  margin: 3rem 0 1.25rem;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.seccion h2:first-of-type {
+  margin-top: 0.5rem;
+}
+
+/* Bootstrap subraya los enlaces del menú y del logo; los dejamos sin subrayado */
+.barra a {
+  text-decoration: none;
+}
+
+
+/* ---------- 3. Cards de productos ---------- */
+
+/* Usamos la clase propia .producto (no .card) para no pisar a Bootstrap */
+.producto {
+  border: 0;
+  border-radius: var(--radio);
+  overflow: hidden;
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.producto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px rgba(43, 29, 22, 0.22);
+}
+
+/* La ilustración siempre con la misma forma, sin deformarse */
+.producto .card-img-top {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.producto .card-title {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--espresso);
+}
+
+.producto .card-text {
+  color: var(--texto-suave);
+}
+
+.precio {
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--caramelo);
+}
+
+
+/* ---------- 4. Tabla de precios ---------- */
+
+/* Encabezado de la tabla en espresso; las filas alternas las pone table-striped */
+.tabla-precios thead th {
+  background-color: var(--espresso);
+  color: var(--crema);
+}
+
+.tabla-precios caption {
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 5. Accordion de preguntas ---------- */
+
+/* Colores del accordion abierto y del borde de foco */
+.accordion {
+  --bs-accordion-active-bg: #F3E7D6;
+  --bs-accordion-active-color: var(--espresso);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(200, 137, 59, 0.35);
+}
+
+.accordion-header {
+  margin: 0;
+}
+
+.accordion-button {
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+}
+
+/* Que los precios no se partan en dos líneas ("S/" arriba y el número abajo):
+   si no entran en el celular, table-responsive deja deslizar la tabla */
+.tabla-precios td {
+  white-space: nowrap;
+}

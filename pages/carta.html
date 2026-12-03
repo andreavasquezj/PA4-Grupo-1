@@ -22,7 +22,10 @@
   <!-- Íconos de Font Awesome 6.5.2 (versión gratuita) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  <!-- Integrante 3: aquí va el link de Bootstrap 5.3, ANTES de estilos.css (solo en esta página) -->
+  <!-- Bootstrap 5.3 SOLO en esta página. Va antes de nuestros CSS para que nuestras reglas
+       ganen y la cabecera, el menú y el pie se vean igual que en el resto del sitio.
+       The Bootstrap Authors. (2024). Bootstrap (versión 5.3.3) [Framework CSS]. https://getbootstrap.com/ -->
+  <link rel="stylesheet" href="../css/libs/bootstrap.min.css">
 
   <!-- CSS común de todo el sitio (cabecera, menú, pie) -->
   <link rel="stylesheet" href="../css/estilos.css">
@@ -50,16 +53,176 @@
 
   <main id="contenido">
 
-    <!-- Encabezado de la página con su único h1 -->
+    <!-- Encabezado de la página con su único h1 (estilo común de estilos.css) -->
     <section class="encabezado-pagina">
       <h1>Nuestra carta</h1>
       <p>Cafés, bebidas y postres preparados al momento.</p>
     </section>
 
-    <!-- ===== ZONA DE INTEGRANTE 3 (rama pagina-carta): cards de productos, tabla de precios y botones con Bootstrap =====
-         Reemplazar esta sección por el contenido de la página -->
     <section class="seccion">
-      <p>Página en construcción.</p>
+
+      <!-- Grupo de botones de Bootstrap (btn-group) para saltar a cada parte de la carta.
+           El primero va relleno (principal) y los demás solo con borde (outline) -->
+      <div class="btn-group mb-4 flex-wrap" role="group" aria-label="Partes de la carta">
+        <a href="#cafes" class="btn btn-primary">Cafés</a>
+        <a href="#postres" class="btn btn-outline-primary">Postres</a>
+        <a href="#precios" class="btn btn-outline-primary">Precios</a>
+        <a href="#preguntas" class="btn btn-outline-primary">Preguntas</a>
+      </div>
+
+      <!-- ===== Cards de cafés =====
+           Cuadrícula de Bootstrap: row + col-*. En el celular cada card ocupa todo el ancho (col-12),
+           desde 576px van dos por fila (col-sm-6) y desde 992px tres por fila (col-lg-4).
+           g-4 deja el mismo espacio entre cards -->
+      <h2 id="cafes">Cafés y bebidas</h2>
+      <div class="row g-4">
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <!-- Card: foto arriba (card-img-top), título, texto y botón -->
+          <article class="card h-100 producto">
+            <img src="../media/img/carta-espresso.svg" class="card-img-top" alt="Ilustración de una taza de espresso con crema sobre su platillo">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Espresso</h3>
+              <p class="card-text">Una carga corta e intensa de nuestro blend de Cusco y Junín, con notas de chocolate.</p>
+              <p class="precio">S/ 7.00</p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir en mesa</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card h-100 producto">
+            <img src="../media/img/carta-capuchino.svg" class="card-img-top" alt="Ilustración de un capuchino con espuma de leche y un corazón dibujado">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Capuchino</h3>
+              <p class="card-text">Espresso con leche vaporizada y una capa gruesa de espuma. Pídelo con leche vegetal.</p>
+              <p class="precio">S/ 11.00</p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir en mesa</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card h-100 producto">
+            <img src="../media/img/carta-frio.svg" class="card-img-top" alt="Ilustración de un vaso de café helado con hielo y sorbete">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Café helado</h3>
+              <p class="card-text">Cold brew de 16 horas servido con hielo y un toque de leche. Ideal para el verano.</p>
+              <p class="precio">S/ 12.00</p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir en mesa</a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- ===== Cards de postres ===== misma cuadrícula responsive -->
+      <h2 id="postres">Postres</h2>
+      <div class="row g-4">
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card h-100 producto">
+            <img src="../media/img/carta-croissant.svg" class="card-img-top" alt="Ilustración de un croissant dorado">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Croissant de mantequilla</h3>
+              <p class="card-text">Hojaldrado y crocante, horneado cada mañana. Solo o con jamón y queso.</p>
+              <p class="precio">S/ 8.00</p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir en mesa</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card h-100 producto">
+            <img src="../media/img/carta-cheesecake.svg" class="card-img-top" alt="Ilustración de una tajada de cheesecake con salsa de frutos rojos">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Cheesecake de frutos rojos</h3>
+              <p class="card-text">Base de galleta, crema de queso suave y salsa casera de fresa y arándano.</p>
+              <p class="precio">S/ 14.00</p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir en mesa</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card h-100 producto">
+            <img src="../media/img/carta-alfajores.svg" class="card-img-top" alt="Ilustración de dos alfajores rellenos de manjar blanco con azúcar en polvo">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Alfajores de manjar</h3>
+              <p class="card-text">Masa que se deshace en la boca, rellena de manjar blanco. Caja de tres unidades.</p>
+              <p class="precio">S/ 9.00</p>
+              <!-- Estado desactivado de Bootstrap: el botón se ve apagado y no se puede presionar -->
+              <button type="button" class="btn btn-primary mt-auto" disabled>Agotado por hoy</button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- ===== Tabla de precios =====
+           table-responsive permite deslizar la tabla de lado en el celular sin que se rompa la página.
+           table-striped pinta filas alternas y table-hover resalta la fila bajo el mouse -->
+      <h2 id="precios">Precios por tamaño</h2>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle tabla-precios">
+          <caption>Precios en soles (S/). La leche vegetal (avena o almendra) cuesta S/ 2.00 adicional.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Bebida</th>
+              <th scope="col">Chico (8 oz)</th>
+              <th scope="col">Mediano (12 oz)</th>
+              <th scope="col">Grande (16 oz)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Americano</th><td>S/ 8.00</td><td>S/ 9.50</td><td>S/ 11.00</td></tr>
+            <tr><th scope="row">Capuchino</th><td>S/ 9.50</td><td>S/ 11.00</td><td>S/ 12.50</td></tr>
+            <tr><th scope="row">Latte</th><td>S/ 9.50</td><td>S/ 11.00</td><td>S/ 12.50</td></tr>
+            <tr><th scope="row">Mocaccino</th><td>S/ 10.50</td><td>S/ 12.00</td><td>S/ 13.50</td></tr>
+            <tr><th scope="row">Café helado</th><td>No aplica</td><td>S/ 12.00</td><td>S/ 13.50</td></tr>
+            <tr><th scope="row">Chocolate caliente</th><td>S/ 9.00</td><td>S/ 10.50</td><td>S/ 12.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== Preguntas frecuentes =====
+           Componente interactivo de Bootstrap (accordion): al tocar una pregunta se abre su respuesta
+           y se cierra la anterior. Funciona gracias a bootstrap.bundle.min.js al final de la página -->
+      <h2 id="preguntas">Preguntas frecuentes</h2>
+      <div class="accordion mb-4" id="acordeon-preguntas">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta-1" aria-expanded="true" aria-controls="pregunta-1">¿Tienen leche vegetal?</button>
+          </h3>
+          <div id="pregunta-1" class="accordion-collapse collapse show" data-bs-parent="#acordeon-preguntas">
+            <div class="accordion-body">Sí, de avena y de almendra. Cualquier bebida con leche se puede preparar con ellas por S/ 2.00 adicional.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta-2" aria-expanded="false" aria-controls="pregunta-2">¿Hay opciones sin azúcar?</button>
+          </h3>
+          <div id="pregunta-2" class="accordion-collapse collapse" data-bs-parent="#acordeon-preguntas">
+            <div class="accordion-body">Todas las bebidas se sirven sin azúcar; la pones tú al gusto. También tenemos stevia.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta-3" aria-expanded="false" aria-controls="pregunta-3">¿Puedo llevar el café para llevar?</button>
+          </h3>
+          <div id="pregunta-3" class="accordion-collapse collapse" data-bs-parent="#acordeon-preguntas">
+            <div class="accordion-body">Sí. Si traes tu propio vaso te descontamos S/ 1.00.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones finales: principal, con borde y uno desactivado -->
+      <div class="d-flex flex-wrap gap-2">
+        <a href="reservas.html" class="btn btn-primary btn-lg">Reservar una mesa</a>
+        <a href="../index.html" class="btn btn-outline-primary btn-lg">Volver al inicio</a>
+        <button type="button" class="btn btn-outline-primary btn-lg" disabled>Delivery (muy pronto)</button>
+      </div>
+
     </section>
 
   </main>
@@ -70,7 +233,8 @@
     <p><small>Proyecto académico: la cafetería es ficticia.</small></p>
   </footer>
 
-  <!-- Integrante 3: aquí va bootstrap.bundle.min.js, al final del body -->
+  <!-- JavaScript de Bootstrap al final del body: hace funcionar el accordion de preguntas -->
+  <script src="../js/libs/bootstrap.bundle.min.js"></script>
 
 </body>
 
