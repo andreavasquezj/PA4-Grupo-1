@@ -22,6 +22,9 @@
   <!-- Íconos de Font Awesome 6.5.2 (versión gratuita) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+  <!-- CSS del plugin bxSlider (va antes de nuestros estilos para poder ajustarlo en inicio.css) -->
+  <link rel="stylesheet" href="css/libs/jquery.bxslider.min.css">
+
   <!-- CSS común de todo el sitio (cabecera, menú, pie) -->
   <link rel="stylesheet" href="css/estilos.css">
   <!-- CSS propio de esta página -->
@@ -48,16 +51,63 @@
 
   <main id="contenido">
 
-    <!-- Encabezado de la página con su único h1 -->
-    <section class="encabezado-pagina">
+    <!-- Portada del inicio con el único h1. Usa la franja común .encabezado-pagina
+         y le sumo .portada-inicio (en inicio.css) para que sea más alta -->
+    <section class="encabezado-pagina portada-inicio">
+      <p class="etiqueta-portada">Café de especialidad en Lima</p>
       <h1>Café Molienda</h1>
-      <p>Café de especialidad, postres caseros y una mesa esperándote.</p>
+      <p>Granos peruanos tostados cada semana, postres hechos en casa y una mesa esperándote.</p>
+      <div class="acciones-portada">
+        <a href="pages/carta.html" class="boton-cafe">Ver la carta</a>
+        <a href="pages/reservas.html" class="boton-cafe boton-cafe-borde">Reservar mesa</a>
+      </div>
     </section>
 
-    <!-- ===== ZONA DE INTEGRANTE 2 (rama pagina-inicio): portada, slider con bxSlider, sección Nosotros y video =====
-         Reemplazar esta sección por el contenido de la página -->
+    <!-- Slider de destacados. Es una lista normal (ul/li) que el plugin bxSlider
+         convierte en carrusel desde js/main.js. El title de cada imagen sale como pie de foto -->
+    <section class="seccion" id="destacados">
+      <h2>Lo que te espera</h2>
+      <p class="intro-seccion">Una vuelta rápida por lo que preparamos todos los días.</p>
+      <ul class="slider-cafe">
+        <li><img src="media/img/inicio-cafe.svg" alt="Ilustración de un capuchino con arte latte y un café americano humeantes" title="Café de especialidad preparado al momento"></li>
+        <li><img src="media/img/inicio-postres.svg" alt="Ilustración de una tajada de cheesecake de frutos rojos, un croissant y un alfajor" title="Postres caseros, horneados cada mañana"></li>
+        <li><img src="media/img/inicio-frias.svg" alt="Ilustración de dos vasos de café helado con hielo y sorbete" title="Bebidas frías para el verano limeño"></li>
+        <li><img src="media/img/inicio-local.svg" alt="Ilustración de una mesa con dos tazas de café y un alfajor bajo una guirnalda de luces" title="Un lugar tranquilo para quedarse"></li>
+      </ul>
+    </section>
+
+    <!-- Nosotros: quiénes somos y tres razones para venir, en columnas con Flexbox -->
+    <section class="seccion nosotros" id="nosotros">
+      <h2>Nosotros</h2>
+      <p class="intro-seccion">Empezamos como un pequeño puesto de café filtrado y hoy somos un rincón para trabajar, conversar o simplemente hacer una pausa.</p>
+      <div class="ventajas">
+        <!-- Ventaja 1: el origen del grano -->
+        <article class="ventaja">
+          <i class="fa-solid fa-seedling"></i>
+          <h3>Grano peruano</h3>
+          <p>Trabajamos con cafés de Cusco, Junín y Cajamarca, tostados en pequeñas cantidades.</p>
+        </article>
+        <!-- Ventaja 2: la preparación -->
+        <article class="ventaja">
+          <i class="fa-solid fa-mug-hot"></i>
+          <h3>Preparado al momento</h3>
+          <p>Molemos el grano para cada pedido, así el café llega a tu mesa con todo su aroma.</p>
+        </article>
+        <!-- Ventaja 3: el local -->
+        <article class="ventaja">
+          <i class="fa-solid fa-wifi"></i>
+          <h3>Un lugar para quedarse</h3>
+          <p>Wifi, enchufes en cada mesa y música baja para que el tiempo pase sin apuro.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Llamado final que lleva a reservas -->
     <section class="seccion">
-      <p>Página en construcción.</p>
+      <div class="invitacion">
+        <p>¿Te provoca un café? Separa tu mesa y te esperamos con la taza lista.</p>
+        <a href="pages/reservas.html" class="boton-cafe">Reservar mesa</a>
+      </div>
     </section>
 
   </main>
@@ -68,7 +118,11 @@
     <p><small>Proyecto académico: la cafetería es ficticia.</small></p>
   </footer>
 
-  <!-- Integrante 2: aquí van, en este orden, jQuery, el JS de bxSlider y js/main.js -->
+  <!-- Scripts al final del body para que la página cargue primero.
+       El orden importa: 1) jQuery, 2) el plugin bxSlider (que necesita jQuery), 3) nuestro js/main.js que lo activa -->
+  <script src="js/libs/jquery-3.7.1.min.js"></script>
+  <script src="js/libs/jquery.bxslider.min.js"></script>
+  <script src="js/main.js"></script>
 
 </body>
 

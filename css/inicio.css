@@ -1,5 +1,192 @@
 /* ==========================================================
-   Café Molienda | Estilos propios de una sola página
-   Integrante 2 | rama pagina-inicio | index.html
-   Solo esta persona edita este archivo.
+   Café Molienda | Estilos propios del inicio (index.html)
+   Rama pagina-inicio
    ========================================================== */
+
+
+/* ---------- 1. Portada ---------- */
+
+/* La portada del inicio es más alta que el encabezado de las otras páginas */
+.portada-inicio {
+  padding: 6rem 1.5rem;
+}
+
+.portada-inicio h1 {
+  font-size: 4.2rem;
+}
+
+/* Texto pequeño en mayúsculas sobre el título */
+.encabezado-pagina .etiqueta-portada {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--caramelo);
+}
+
+/* Los dos botones de la portada, uno al lado del otro con Flexbox */
+.acciones-portada {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Botón propio del sitio. No se llama .btn para no chocar con Bootstrap */
+.boton-cafe {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border: 2px solid var(--caramelo);
+  border-radius: 999px;
+  background-color: var(--caramelo);
+  color: var(--espresso);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-cafe:hover {
+  background-color: var(--crema);
+  border-color: var(--crema);
+  color: var(--espresso);
+}
+
+/* Variante con solo borde */
+.boton-cafe-borde {
+  background-color: transparent;
+  color: var(--crema);
+}
+
+
+/* ---------- 2. Slider (ajustes a bxSlider) ---------- */
+
+.seccion h2 {
+  margin: 0 0 0.5rem;
+  font-size: 2.2rem;
+}
+
+.intro-seccion {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+  color: var(--texto-suave);
+}
+
+/* La lista del slider sin márgenes ni viñetas, para que la imagen quede pegada arriba */
+.slider-cafe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* bxSlider trae un borde blanco y una sombra gris; los cambiamos por los
+   colores del sitio y esquinas redondeadas */
+.bx-wrapper {
+  border: 0;
+  border-radius: var(--radio);
+  background: transparent;
+  box-shadow: var(--sombra);
+  margin-bottom: 3.5rem;
+}
+
+.bx-wrapper .bx-viewport {
+  border-radius: var(--radio);
+}
+
+.bx-wrapper img {
+  width: 100%;
+}
+
+/* Pie de foto que sale del atributo title de cada imagen */
+.bx-wrapper .bx-caption {
+  background: rgba(43, 29, 22, 0.8);
+}
+
+.bx-wrapper .bx-caption span {
+  padding: 0.8rem 1.2rem;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  color: var(--crema);
+}
+
+/* Puntos del paginador en tostado y el activo en caramelo */
+.bx-wrapper .bx-pager.bx-default-pager a {
+  background: var(--tostado);
+}
+
+.bx-wrapper .bx-pager.bx-default-pager a:hover,
+.bx-wrapper .bx-pager.bx-default-pager a.active {
+  background: var(--caramelo);
+}
+
+
+/* ---------- 3. Nosotros ---------- */
+
+/* Las tres ventajas en fila; en el celular bajan una debajo de otra */
+.ventajas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.ventaja {
+  flex: 1 1 260px;
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.ventaja i {
+  font-size: 1.75rem;
+  color: var(--caramelo);
+}
+
+.ventaja h3 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.ventaja p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 4. Invitación final ---------- */
+
+.invitacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: var(--radio);
+  background-color: var(--espresso);
+  color: var(--crema);
+}
+
+.invitacion p {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 1.15rem;
+}
+
+
+/* ---------- 5. Celular ---------- */
+
+@media (max-width: 768px) {
+  .portada-inicio {
+    padding: 4rem 1.5rem;
+  }
+
+  .portada-inicio h1 {
+    font-size: 2.8rem;
+  }
+
+  .seccion h2 {
+    font-size: 1.8rem;
+  }
+}
