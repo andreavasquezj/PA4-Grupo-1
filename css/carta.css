@@ -1,6 +1,6 @@
 /* ==========================================================
    Café Molienda | Estilos propios de una sola página
-   Rama pagina-carta | pages/carta.html
+   Rama pagina-carta | pages/carta.html | Rama combos-carta: David Solis
    ========================================================== */
 
 /* Recordatorio para esta página:
@@ -147,3 +147,64 @@
 .tabla-precios td {
   white-space: nowrap;
 }
+
+
+/* ---------- 6. Etiquetas de los productos ---------- */
+
+/* .badge es de Bootstrap; le sumamos la clase propia .etiqueta-producto
+   para pintarla con los colores del café */
+.etiqueta-producto {
+  margin-bottom: 0.5rem;
+  background-color: var(--caramelo);
+  color: var(--espresso);
+  font-family: var(--fuente-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* La etiqueta "Nuevo" va en tostado para diferenciarla */
+.etiqueta-nuevo {
+  background-color: var(--tostado);
+  color: var(--blanco);
+}
+
+
+/* ---------- 7. Combos ---------- */
+
+/* Cards de combos con la misma sombra y esquinas que los productos */
+.combo {
+  border: 0;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+/* El card-header de Bootstrap con fondo espresso y título en Fraunces */
+.combo .card-header {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 0;
+  background-color: var(--espresso);
+  color: var(--crema);
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+}
+
+/* El combo más pedido lleva un borde caramelo para resaltar */
+.combo-destacado {
+  outline: 3px solid var(--caramelo);
+}
+
+.combo .list-group-item {
+  color: var(--texto);
+}
+
+/* Texto chico al lado del precio con lo que se ahorra */
+.ahorro {
+  display: block;
+  font-family: var(--fuente-texto);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
