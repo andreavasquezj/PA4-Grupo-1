@@ -163,6 +163,56 @@
 
       </div>
 
+      <!-- ===== Combos =====
+           Tres cards de Bootstrap con card-header y una list-group-flush que lista lo que trae cada combo.
+           En el celular van una debajo de otra (col-12) y desde 768px tres por fila (col-md-4) -->
+      <h2 id="combos">Combos</h2>
+      <div class="row g-4">
+
+        <div class="col-12 col-md-4">
+          <article class="card h-100 combo">
+            <h3 class="card-header h5">Desayuno</h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">Americano mediano</li>
+              <li class="list-group-item">Croissant de mantequilla</li>
+            </ul>
+            <div class="card-body d-flex flex-column">
+              <p class="precio">S/ 14.00 <small class="ahorro">ahorras S/ 3.50</small></p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir combo</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="card h-100 combo combo-destacado">
+            <h3 class="card-header h5">Media tarde <span class="badge rounded-pill etiqueta-producto">El más pedido</span></h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">Capuchino mediano</li>
+              <li class="list-group-item">Cheesecake de frutos rojos</li>
+            </ul>
+            <div class="card-body d-flex flex-column">
+              <p class="precio">S/ 22.00 <small class="ahorro">ahorras S/ 3.00</small></p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir combo</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="card h-100 combo">
+            <h3 class="card-header h5">Para compartir</h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">Dos lattes medianos</li>
+              <li class="list-group-item">Dos croissants de mantequilla</li>
+            </ul>
+            <div class="card-body d-flex flex-column">
+              <p class="precio">S/ 30.00 <small class="ahorro">ahorras S/ 8.00</small></p>
+              <a href="reservas.html" class="btn btn-outline-primary mt-auto">Pedir combo</a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
       <!-- ===== Tabla de precios =====
            table-responsive permite deslizar la tabla de lado en el celular sin que se rompa la página.
            table-striped pinta filas alternas y table-hover resalta la fila bajo el mouse -->
