@@ -2,7 +2,7 @@
 
 Sitio web de una cafetería ficticia, hecho en equipo para el curso **Diseño y Desarrollo Web** (NRC 4597, ISIL 2026-20).
 
-- **Sitio publicado:** (completar con el enlace de Netlify)
+- **Sitio publicado:** https://pa4-grupo-1.netlify.app
 - **Repositorio:** https://github.com/andreavasquezj/PA4-Grupo-1
 
 ## Integrantes
