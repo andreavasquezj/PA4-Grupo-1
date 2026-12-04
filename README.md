@@ -7,23 +7,26 @@ Sitio web de una cafetería ficticia, hecho en equipo para el curso **Diseño y 
 
 ## Integrantes
 
-| Integrante | Página | Rama |
+| Integrante (orden por apellido paterno) | Aporte | Ramas |
 |---|---|---|
-| Andy Lescano Espino | Reservas (`pages/reservas.html`) | `pagina-reservas`, `revision-final` |
-| (completar) | Inicio (`index.html`) | `pagina-inicio` |
-| (completar) | Carta con Bootstrap (`pages/carta.html`) | `pagina-carta` |
+| Lescano Espino, Andy Alexandre | Estructura base, inicio con el slider de bxSlider, carta con Bootstrap, reservas y revisión final | `estructura-base`, `pagina-inicio`, `pagina-carta`, `pagina-reservas`, `revision-final` |
+| Solis Elogio, David Ronald | Carta: etiquetas "Favorito de la casa" y "Nuevo", y sección Combos con cards y list-group de Bootstrap | `combos-carta` |
+| Vásquez Jaramillo, Andrea Fiorela | Repositorio del grupo e inicio: quinta imagen del slider y sección "De la finca a tu taza" | `seccion-proceso` |
 
 ## Estructura
 
 ```
-index.html              Inicio: portada, slider con bxSlider, Nosotros y video
+index.html              Inicio: portada, slider con bxSlider, Nosotros y De la finca a tu taza
 pages/carta.html        Carta: maquetada con Bootstrap 5.3 (la única página con Bootstrap)
 pages/reservas.html     Reservas: formulario, horarios y mapa
+pages/gracias.html      Confirmación que aparece al enviar la reserva
 css/estilos.css         Estilos comunes: colores, fuentes, cabecera, menú y pie
 css/inicio.css          Estilos solo del inicio
 css/carta.css           Estilos solo de la carta (incluye correcciones a Bootstrap)
 css/reservas.css        Estilos solo de reservas
-js/main.js              Activación del plugin de jQuery
+css/libs/               CSS de bxSlider y de Bootstrap
+js/main.js              Activación del plugin bxSlider dentro de $(document).ready()
+js/libs/                jQuery, bxSlider y el JavaScript de Bootstrap
 media/                  Favicon e imágenes (img/)
 ```
 
@@ -72,3 +75,11 @@ git push
 ## Publicación en Netlify
 
 En netlify.com: **Add new site → Import an existing project → GitHub**, elegir este repositorio, la rama `main` y la carpeta de publicación `/`, sin comando de build. Cada push a `main` actualiza el sitio.
+
+## Referencias
+
+- Fonticons. (2024). *Font Awesome* (versión 6.5.2) [Biblioteca de íconos]. https://fontawesome.com/
+- Google. (s. f.). *Google Fonts: Fraunces y Work Sans* [Tipografías]. https://fonts.google.com/
+- OpenJS Foundation. (2023). *jQuery* (versión 3.7.1) [Biblioteca de JavaScript]. https://jquery.com/
+- The Bootstrap Authors. (2024). *Bootstrap* (versión 5.3.3) [Framework CSS]. https://getbootstrap.com/
+- Wanderski, S. (2017). *bxSlider* (versión 4.2.17) [Plugin de jQuery]. https://bxslider.com/
