@@ -66,6 +66,7 @@
       <div class="btn-group mb-4 flex-wrap" role="group" aria-label="Partes de la carta">
         <a href="#cafes" class="btn btn-primary">Cafés</a>
         <a href="#postres" class="btn btn-outline-primary">Postres</a>
+        <a href="#combos" class="btn btn-outline-primary">Combos</a>
         <a href="#precios" class="btn btn-outline-primary">Precios</a>
         <a href="#preguntas" class="btn btn-outline-primary">Preguntas</a>
       </div>
@@ -94,6 +95,8 @@
           <article class="card h-100 producto">
             <img src="../media/img/carta-capuchino.svg" class="card-img-top" alt="Ilustración de un capuchino con espuma de leche y un corazón dibujado">
             <div class="card-body d-flex flex-column">
+              <!-- badge de Bootstrap: una etiqueta pequeña para destacar el producto -->
+              <span class="badge rounded-pill etiqueta-producto align-self-start">Favorito de la casa</span>
               <h3 class="card-title h5">Capuchino</h3>
               <p class="card-text">Espresso con leche vaporizada y una capa gruesa de espuma. Pídelo con leche vegetal.</p>
               <p class="precio">S/ 11.00</p>
@@ -106,6 +109,7 @@
           <article class="card h-100 producto">
             <img src="../media/img/carta-frio.svg" class="card-img-top" alt="Ilustración de un vaso de café helado con hielo y sorbete">
             <div class="card-body d-flex flex-column">
+              <span class="badge rounded-pill etiqueta-producto etiqueta-nuevo align-self-start">Nuevo</span>
               <h3 class="card-title h5">Café helado</h3>
               <p class="card-text">Cold brew de 16 horas servido con hielo y un toque de leche. Ideal para el verano.</p>
               <p class="precio">S/ 12.00</p>
