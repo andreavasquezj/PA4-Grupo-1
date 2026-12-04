@@ -66,6 +66,7 @@
       <div class="btn-group mb-4 flex-wrap" role="group" aria-label="Partes de la carta">
         <a href="#cafes" class="btn btn-primary">Cafés</a>
         <a href="#postres" class="btn btn-outline-primary">Postres</a>
+        <a href="#combos" class="btn btn-outline-primary">Combos</a>
         <a href="#precios" class="btn btn-outline-primary">Precios</a>
         <a href="#preguntas" class="btn btn-outline-primary">Preguntas</a>
       </div>
@@ -94,6 +95,8 @@
           <article class="card h-100 producto">
             <img src="../media/img/carta-capuchino.svg" class="card-img-top" alt="Ilustración de un capuchino con espuma de leche y un corazón dibujado">
             <div class="card-body d-flex flex-column">
+              <!-- badge de Bootstrap: una etiqueta pequeña para destacar el producto -->
+              <span class="badge rounded-pill etiqueta-producto align-self-start">Favorito de la casa</span>
               <h3 class="card-title h5">Capuchino</h3>
               <p class="card-text">Espresso con leche vaporizada y una capa gruesa de espuma. Pídelo con leche vegetal.</p>
               <p class="precio">S/ 11.00</p>
@@ -106,6 +109,7 @@
           <article class="card h-100 producto">
             <img src="../media/img/carta-frio.svg" class="card-img-top" alt="Ilustración de un vaso de café helado con hielo y sorbete">
             <div class="card-body d-flex flex-column">
+              <span class="badge rounded-pill etiqueta-producto etiqueta-nuevo align-self-start">Nuevo</span>
               <h3 class="card-title h5">Café helado</h3>
               <p class="card-text">Cold brew de 16 horas servido con hielo y un toque de leche. Ideal para el verano.</p>
               <p class="precio">S/ 12.00</p>
@@ -153,6 +157,56 @@
               <p class="precio">S/ 9.00</p>
               <!-- Estado desactivado de Bootstrap: el botón se ve apagado y no se puede presionar -->
               <button type="button" class="btn btn-primary mt-auto" disabled>Agotado por hoy</button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- ===== Combos =====
+           Tres cards de Bootstrap con card-header y una list-group-flush que lista lo que trae cada combo.
+           En el celular van una debajo de otra (col-12) y desde 768px tres por fila (col-md-4) -->
+      <h2 id="combos">Combos</h2>
+      <div class="row g-4">
+
+        <div class="col-12 col-md-4">
+          <article class="card h-100 combo">
+            <h3 class="card-header h5">Desayuno</h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">Americano mediano</li>
+              <li class="list-group-item">Croissant de mantequilla</li>
+            </ul>
+            <div class="card-body d-flex flex-column">
+              <p class="precio">S/ 14.00 <small class="ahorro">ahorras S/ 3.50</small></p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir combo</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="card h-100 combo combo-destacado">
+            <h3 class="card-header h5">Media tarde <span class="badge rounded-pill etiqueta-producto">El más pedido</span></h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">Capuchino mediano</li>
+              <li class="list-group-item">Cheesecake de frutos rojos</li>
+            </ul>
+            <div class="card-body d-flex flex-column">
+              <p class="precio">S/ 22.00 <small class="ahorro">ahorras S/ 3.00</small></p>
+              <a href="reservas.html" class="btn btn-primary mt-auto">Pedir combo</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="card h-100 combo">
+            <h3 class="card-header h5">Para compartir</h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">Dos lattes medianos</li>
+              <li class="list-group-item">Dos croissants de mantequilla</li>
+            </ul>
+            <div class="card-body d-flex flex-column">
+              <p class="precio">S/ 30.00 <small class="ahorro">ahorras S/ 8.00</small></p>
+              <a href="reservas.html" class="btn btn-outline-primary mt-auto">Pedir combo</a>
             </div>
           </article>
         </div>
